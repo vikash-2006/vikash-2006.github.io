@@ -107,9 +107,11 @@ img {
     justify-content: center;
     transition: opacity 0.45s ease, visibility 0.45s ease;
 }
+#loader.hidden,
 #loader.done {
     opacity: 0;
     visibility: hidden;
+    pointer-events: none;
 }
 .loader-inner {
     text-align: center;

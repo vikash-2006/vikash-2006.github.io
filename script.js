@@ -65,7 +65,7 @@ document.addEventListener("DOMContentLoaded", () => {
     /* ---------------------------------------------------------
        3. TYPED ROLE ROTATOR
     --------------------------------------------------------- */
-    const roles = ["Data Science Intern", "Python Developer", "Backend Engineer", "Data Analyst"];
+    const roles = ["AI/ML Engineer", "Data Science Intern", "Python & FastAPI Developer", "LLM & RAG Builder"];
     const typedEl = document.getElementById("typedRole");
     let roleIdx = 0, charIdx = 0, deleting = false;
 

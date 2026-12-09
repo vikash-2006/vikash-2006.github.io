@@ -28,8 +28,9 @@ document.addEventListener("DOMContentLoaded", () => {
     let heroPlayed = false;
 
     function revealSite() {
-        if (loader.classList.contains("hidden")) return;
-        loader.classList.add("hidden");
+        if (loader && !loader.classList.contains("hidden")) {
+            loader.classList.add("hidden");
+        }
         if (!heroPlayed) {
             heroPlayed = true;
             playHeroEntrance();

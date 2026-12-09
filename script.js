@@ -289,7 +289,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
         e.preventDefault();
         let allValid = true;
         Object.entries(fields).forEach(([key, field]) => {
@@ -301,17 +301,39 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        const subject = encodeURIComponent(fields.subject.value.trim());
-        const body = encodeURIComponent(
-            `Name: ${fields.name.value.trim()}\nEmail: ${fields.email.value.trim()}\n\n${fields.message.value.trim()}`
-        );
-        formStatus.classList.add("show");
-        window.location.href = `mailto:kumawatvicky2006@gmail.com?subject=${subject}&body=${body}`;
+        const submitBtn = form.querySelector("button[type='submit']");
+        const originalBtnHTML = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
 
-        setTimeout(() => {
+        try {
+            const res = await fetch("https://formsubmit.co/ajax/kumawatvicky2006@gmail.com", {
+                method: "POST",
+                headers: { "Content-Type": "application/json", "Accept": "application/json" },
+                body: JSON.stringify({
+                    name: fields.name.value.trim(),
+                    email: fields.email.value.trim(),
+                    subject: fields.subject.value.trim(),
+                    message: fields.message.value.trim()
+                })
+            });
+            if (!res.ok) throw new Error("FormSubmit error");
+            formStatus.querySelector("span").textContent = "Message sent! Thanks for reaching out — I'll reply soon.";
+            formStatus.classList.add("show");
             form.reset();
-            formStatus.classList.remove("show");
-        }, 4000);
+        } catch (err) {
+            const subject = encodeURIComponent(fields.subject.value.trim());
+            const body = encodeURIComponent(
+                `Name: ${fields.name.value.trim()}\nEmail: ${fields.email.value.trim()}\n\n${fields.message.value.trim()}`
+            );
+            formStatus.querySelector("span").textContent = "Opening your email client...";
+            formStatus.classList.add("show");
+            window.location.href = `mailto:kumawatvicky2006@gmail.com?subject=${subject}&body=${body}`;
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalBtnHTML;
+            setTimeout(() => formStatus.classList.remove("show"), 5000);
+        }
     });
 
     /* ---------------------------------------------------------

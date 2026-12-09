@@ -737,6 +737,34 @@ img {
 .project-card.hidden {
     display: none;
 }
+.project-preview {
+    background: linear-gradient(135deg, var(--purple-tint), rgba(165, 61, 255, 0.04));
+    border: 1px solid rgba(165, 61, 255, 0.16);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.project-preview-title {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+.project-preview-badge {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--purple);
+    background: var(--bg-card);
+    padding: 4px 10px;
+    border-radius: 99px;
+    border: 1px solid rgba(165, 61, 255, 0.25);
+    white-space: nowrap;
+}
 .project-top {
     display: flex;
     justify-content: space-between;
